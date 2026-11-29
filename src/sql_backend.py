@@ -7,6 +7,9 @@ from __future__ import annotations
 import os
 from .mock_backend import TransientBackendError
 
+# SQL Driver statement/connection timeout. The synthetic backend has no I/O.
+ODBC_TIMEOUT_SECONDS = 5
+
 
 class SQLServerBackend:
     def __init__(self, server=None):
@@ -26,12 +29,13 @@ class SQLServerBackend:
         self.pyodbc = pyodbc
         self.connection = pyodbc.connect(
             f"DRIVER={{{driver}}};SERVER={server};DATABASE=CampusAI;"
-            "Trusted_Connection=yes;TrustServerCertificate=yes;", timeout=5
+            "Trusted_Connection=yes;TrustServerCertificate=yes;", timeout=ODBC_TIMEOUT_SECONDS
         )
 
     def query(self, statement, *params):
         try:
             cur = self.connection.cursor()
+            cur.timeout = ODBC_TIMEOUT_SECONDS
             cur.execute(statement, *params)
             return cur
         except self.pyodbc.Error as exc:
@@ -95,6 +99,7 @@ class SQLServerBackend:
         # exit and rolls back if any exception occurs.
         with self.connection:
             cur = self.connection.cursor()
+            cur.timeout = ODBC_TIMEOUT_SECONDS
             cur.execute("""
                 INSERT INTO dbo.Reservations
                     (RoomID, EventName, EventType, StartTime, EndTime, StudentCount)
@@ -124,6 +129,7 @@ class SQLServerBackend:
         """
         with self.connection:
             cur = self.connection.cursor()
+            cur.timeout = ODBC_TIMEOUT_SECONDS
             cur.execute("""
                 DELETE FROM dbo.Reservations
                 OUTPUT DELETED.ReservationID, DELETED.RoomID,
@@ -156,6 +162,7 @@ class SQLServerBackend:
         """
         with self.connection:
             cur = self.connection.cursor()
+            cur.timeout = ODBC_TIMEOUT_SECONDS
             cur.execute("""
                 UPDATE booking
                 SET RoomID = ?, EventName = ?, EventType = ?,

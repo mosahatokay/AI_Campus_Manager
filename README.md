@@ -16,7 +16,7 @@
 
 1. פתחו את [CampusAI_agent_demo.ipynb](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/main/CampusAI_agent_demo.ipynb).
 2. בחרו **Runtime → Run all** במחברת חדשה (CPU רגיל מספיק). תאי החובה מורידים את המאגר באמצעות `git clone` ומתקינים את `requirements.txt` עם גרסאות נעולות.
-3. בדקו שהפלט מציג את `pytest` (בהרצה מקומית אחרונה: **131 passed**), את דמו לולאת הסוכן, את השוואת ההקשר ואת שני קובצי העקבות. תעדו צילומי מסך של הרצות שבוצעו באמת.
+3. בדקו שהפלט מציג את `pytest` (בהרצה מקומית אחרונה: **135 passed**; ב־Colab קודם אומתו **131**, ויש להריץ שוב לאחר עדכון GitHub), את דמו לולאת הסוכן, את השוואת ההקשר ואת שני קובצי העקבות. תעדו צילומי מסך של הרצות שבוצעו באמת.
 4. התא האופציונלי עם `RUN_FREE_MODEL = False` **כבוי כברירת מחדל**. אין צורך להפעילו בשביל אבן דרך א׳; `ScriptedModel` הוא מודל **מדומה**, לא LLM.
 
 **ההגשה כוללת קישור למאגר ואת מזהה ה־commit הנבחר.** ה־commit להגשה יהיה זה שייבדק לאחר העלאת העדכון הזה והרצת Colab נקייה — לא מזהה ישן.
@@ -47,7 +47,7 @@ python -m src.trace_examples
 | `cancel_reservation` | ביטול הזמנה | כן |
 | `update_reservation` | שינוי הזמנה | כן |
 
-חוזי JSON Schema נמצאים בקובצי `*_contract.json` שבשורש המאגר וכן `tool_contract.json` ו־`availability_contract.json`. `src/tools.py` מאמת את הקלט, מפריד בין שגיאות, מגביל ניסיונות חוזרים בקריאה ואינו מבצע ניסיונות כתיבה חוזרים אחרי תוצאה לא ודאית. `src/agent.py` מגדיר מצב שיחה נפרד לפי מזהה, תיעוד והצעה לפני אישור. במצב Mock החלטות הכלים מוכנות מראש על ידי `ScriptedModel` — לא בדיקה של הבנת שפה טבעית.
+חוזי JSON Schema נמצאים בקובצי `*_contract.json` שבשורש המאגר וכן `tool_contract.json` ו־`availability_contract.json`. `src/tools.py` מאמת את הקלט, מפריד בין שגיאות, מגביל ניסיונות חוזרים בקריאה (ניסיון ראשון + עד שני retries) ואינו מבצע ניסיונות כתיבה חוזרים אחרי תוצאה לא ודאית. `SQLServerBackend` מגדיר timeout חיבור ו־statement של 5 שניות ב־ODBC; ה־Mock פועל מקומית בלי רשת. `src/agent.py` מגדיר מצב שיחה נפרד לפי מזהה, תיעוד והצעה לפני אישור. במצב Mock החלטות הכלים מוכנות מראש על ידי `ScriptedModel` — לא בדיקה של הבנת שפה טבעית.
 
 ## מימוש SQL Server — מקומי בלבד (לא נדרש ב־Colab)
 
