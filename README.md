@@ -1,5 +1,7 @@
 # CampusAI - Milestone 2 (LangGraph)
 
+[Open Milestone 2 in Google Colab](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/67bc75f/CampusAI_langgraph_demo.ipynb)
+
 ## Implementation
 
 - StateGraph with nodes and conditional edges.
@@ -34,8 +36,8 @@
 ## Limitations
 
 Tests use ScriptedModel and MockBackend.
-Live LLM and SQL Server integration with the new graph
-have not yet been verified.
+The real LLM experiment achieved partial success.
+SQL Server integration has not yet been verified.
 Checkpoint persistence is in-memory only.
 
 ---
@@ -106,3 +108,32 @@ python -m src.trace_examples
 - [תיעוד עקבות](docs/traces/README.md).
 
 **הערה אקדמית:** בשלב הזה הוכח בבדיקות תהליך Python מבוקר עם החלטות מדומות. ניסיון נפרד עם Qwen חינמי בחר כלי ראשון אך נכשל בשלב התשובה; הוא לא מוצג כהדגמת שפה חופשית מוצלחת. עבודת הצוות כללה עבודה במשותף על מחשב פיתוח אחד; חלוקת התרומה מפורטת ב־[מסמך אבן הדרך](docs/milestone1.md). אין לכלול מספרי תעודות זהות במאגר הציבורי.
+
+
+## Real LLM Experiment - 14.12.2026
+
+Model: Qwen/Qwen2.5-0.5B-Instruct
+Environment: Google Colab CPU
+
+Results:
+- Model loading: successful.
+- Independent tool selection: successful.
+- Selected tool: find_rooms.
+- Input validation: successful.
+- Tool execution: successful.
+- Tool attempts: 1.
+- Tool latency: 1.58 ms.
+- Memory update: successful.
+- Second model step: ValueError.
+- Final response: failed.
+- Controlled error handling: successful.
+
+Conclusion:
+The real language model independently selected
+and executed the correct tool through LangGraph.
+However, the complete conversation did not finish.
+
+The experiment achieved partial success.
+The exact cause of ValueError was not verified.
+
+All 148 local automated tests passed.

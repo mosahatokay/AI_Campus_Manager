@@ -74,9 +74,37 @@ ChatGPT של OpenAI שימש ככלי עזר בתכנון,
 ההרצות המאומתות בוצעו באמצעות ScriptedModel
 ו-MockBackend ולא באמצעות מודל שפה אמיתי.
 
-חיבור הגרף החדש למודל שפה אמיתי
-ול-SQL Server טרם אומת.
+The real LLM experiment achieved partial success.
+SQL Server integration remains unverified.
 
 ChatGPT שימש ככלי עזר לפיתוח.
 האחריות להבנת הקוד ולתקינותו
 נשארת בידי המגישים.
+
+## Real LLM Experiment - 14.12.2026
+
+Model: Qwen/Qwen2.5-0.5B-Instruct
+Environment: Google Colab CPU
+
+Results:
+- Model loading: successful.
+- Independent tool selection: successful.
+- Selected tool: find_rooms.
+- Input validation: successful.
+- Tool execution: successful.
+- Tool attempts: 1.
+- Tool latency: 1.58 ms.
+- Memory update: successful.
+- Second model step: ValueError.
+- Final response: failed.
+- Controlled error handling: successful.
+
+Conclusion:
+The real language model independently selected
+and executed the correct tool through LangGraph.
+However, the complete conversation did not finish.
+
+The experiment achieved partial success.
+The exact cause of ValueError was not verified.
+
+All 148 local automated tests passed.
