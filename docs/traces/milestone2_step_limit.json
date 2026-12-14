@@ -1,0 +1,1355 @@
+{
+  "scenario": "step_limit",
+  "thread_id": "step_limit",
+  "user_request": "Check room 4 on 2026-12-02",
+  "checkpoint": null,
+  "result": {
+    "status": "error",
+    "error": {
+      "type": "step_limit",
+      "message": "Agent reached its step limit",
+      "retryable": false
+    }
+  },
+  "steps": 6,
+  "max_steps": 6,
+  "status": "step_limit",
+  "graph_updates": [
+    {
+      "node": "initialize",
+      "changes": {
+        "approved_write_finished": false,
+        "step": 0,
+        "clarification_question": null,
+        "max_steps": 6,
+        "action": null,
+        "pending": null,
+        "approved": null,
+        "result": null,
+        "status": "running",
+        "audit": [
+          {
+            "decision": "initialized"
+          }
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "changes": {
+        "step": 1,
+        "action": {
+          "tool": "get_availability",
+          "arguments": {
+            "room_id": 4,
+            "date": "2026-12-02"
+          }
+        },
+        "status": "decision_ready",
+        "audit": [
+          {
+            "step": 1,
+            "decision": "model_decision"
+          }
+        ]
+      }
+    },
+    {
+      "node": "validate",
+      "changes": {
+        "status": "validated",
+        "audit": [
+          {
+            "decision": "action_validated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "tool",
+      "changes": {
+        "result": {
+          "status": "ok",
+          "data": {
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        },
+        "status": "tool_completed",
+        "audit": [
+          {
+            "step": 1,
+            "decision": "tool_result",
+            "tool": "get_availability",
+            "status": "ok",
+            "error_type": null
+          }
+        ]
+      }
+    },
+    {
+      "node": "observation",
+      "changes": {
+        "approved_write_finished": false,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_764a22dcf49c40f0",
+                "type": "function",
+                "function": {
+                  "name": "get_availability",
+                  "arguments": "{\"room_id\": 4, \"date\": \"2026-12-02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_764a22dcf49c40f0",
+            "content": "{\"status\": \"ok\", \"data\": {\"room_id\": 4, \"date\": \"2026-12-02\", \"free_windows\": [{\"start\": \"08:00\", \"end\": \"10:00\"}, {\"start\": \"12:00\", \"end\": \"22:00\"}]}}"
+          }
+        ],
+        "status": "observation_ready",
+        "audit": [
+          {
+            "step": 1,
+            "decision": "observation_recorded",
+            "tool": "get_availability"
+          }
+        ]
+      }
+    },
+    {
+      "node": "memory",
+      "changes": {
+        "memory": [
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        ],
+        "status": "memory_updated",
+        "audit": [
+          {
+            "step": 1,
+            "decision": "memory_updated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "changes": {
+        "step": 2,
+        "action": {
+          "tool": "get_availability",
+          "arguments": {
+            "room_id": 4,
+            "date": "2026-12-02"
+          }
+        },
+        "status": "decision_ready",
+        "audit": [
+          {
+            "step": 2,
+            "decision": "model_decision"
+          }
+        ]
+      }
+    },
+    {
+      "node": "validate",
+      "changes": {
+        "status": "validated",
+        "audit": [
+          {
+            "decision": "action_validated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "tool",
+      "changes": {
+        "result": {
+          "status": "ok",
+          "data": {
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        },
+        "status": "tool_completed",
+        "audit": [
+          {
+            "step": 2,
+            "decision": "tool_result",
+            "tool": "get_availability",
+            "status": "ok",
+            "error_type": null
+          }
+        ]
+      }
+    },
+    {
+      "node": "observation",
+      "changes": {
+        "approved_write_finished": false,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_9f63c72a707641bb",
+                "type": "function",
+                "function": {
+                  "name": "get_availability",
+                  "arguments": "{\"room_id\": 4, \"date\": \"2026-12-02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_9f63c72a707641bb",
+            "content": "{\"status\": \"ok\", \"data\": {\"room_id\": 4, \"date\": \"2026-12-02\", \"free_windows\": [{\"start\": \"08:00\", \"end\": \"10:00\"}, {\"start\": \"12:00\", \"end\": \"22:00\"}]}}"
+          }
+        ],
+        "status": "observation_ready",
+        "audit": [
+          {
+            "step": 2,
+            "decision": "observation_recorded",
+            "tool": "get_availability"
+          }
+        ]
+      }
+    },
+    {
+      "node": "memory",
+      "changes": {
+        "memory": [
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        ],
+        "status": "memory_updated",
+        "audit": [
+          {
+            "step": 2,
+            "decision": "memory_updated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "changes": {
+        "step": 3,
+        "action": {
+          "tool": "get_availability",
+          "arguments": {
+            "room_id": 4,
+            "date": "2026-12-02"
+          }
+        },
+        "status": "decision_ready",
+        "audit": [
+          {
+            "step": 3,
+            "decision": "model_decision"
+          }
+        ]
+      }
+    },
+    {
+      "node": "validate",
+      "changes": {
+        "status": "validated",
+        "audit": [
+          {
+            "decision": "action_validated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "tool",
+      "changes": {
+        "result": {
+          "status": "ok",
+          "data": {
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        },
+        "status": "tool_completed",
+        "audit": [
+          {
+            "step": 3,
+            "decision": "tool_result",
+            "tool": "get_availability",
+            "status": "ok",
+            "error_type": null
+          }
+        ]
+      }
+    },
+    {
+      "node": "observation",
+      "changes": {
+        "approved_write_finished": false,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_fde2fc7d269c4f90",
+                "type": "function",
+                "function": {
+                  "name": "get_availability",
+                  "arguments": "{\"room_id\": 4, \"date\": \"2026-12-02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_fde2fc7d269c4f90",
+            "content": "{\"status\": \"ok\", \"data\": {\"room_id\": 4, \"date\": \"2026-12-02\", \"free_windows\": [{\"start\": \"08:00\", \"end\": \"10:00\"}, {\"start\": \"12:00\", \"end\": \"22:00\"}]}}"
+          }
+        ],
+        "status": "observation_ready",
+        "audit": [
+          {
+            "step": 3,
+            "decision": "observation_recorded",
+            "tool": "get_availability"
+          }
+        ]
+      }
+    },
+    {
+      "node": "memory",
+      "changes": {
+        "memory": [
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        ],
+        "status": "memory_updated",
+        "audit": [
+          {
+            "step": 3,
+            "decision": "memory_updated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "changes": {
+        "step": 4,
+        "action": {
+          "tool": "get_availability",
+          "arguments": {
+            "room_id": 4,
+            "date": "2026-12-02"
+          }
+        },
+        "status": "decision_ready",
+        "audit": [
+          {
+            "step": 4,
+            "decision": "model_decision"
+          }
+        ]
+      }
+    },
+    {
+      "node": "validate",
+      "changes": {
+        "status": "validated",
+        "audit": [
+          {
+            "decision": "action_validated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "tool",
+      "changes": {
+        "result": {
+          "status": "ok",
+          "data": {
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        },
+        "status": "tool_completed",
+        "audit": [
+          {
+            "step": 4,
+            "decision": "tool_result",
+            "tool": "get_availability",
+            "status": "ok",
+            "error_type": null
+          }
+        ]
+      }
+    },
+    {
+      "node": "observation",
+      "changes": {
+        "approved_write_finished": false,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_acb6337d13054684",
+                "type": "function",
+                "function": {
+                  "name": "get_availability",
+                  "arguments": "{\"room_id\": 4, \"date\": \"2026-12-02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_acb6337d13054684",
+            "content": "{\"status\": \"ok\", \"data\": {\"room_id\": 4, \"date\": \"2026-12-02\", \"free_windows\": [{\"start\": \"08:00\", \"end\": \"10:00\"}, {\"start\": \"12:00\", \"end\": \"22:00\"}]}}"
+          }
+        ],
+        "status": "observation_ready",
+        "audit": [
+          {
+            "step": 4,
+            "decision": "observation_recorded",
+            "tool": "get_availability"
+          }
+        ]
+      }
+    },
+    {
+      "node": "memory",
+      "changes": {
+        "memory": [
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        ],
+        "status": "memory_updated",
+        "audit": [
+          {
+            "step": 4,
+            "decision": "memory_updated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "changes": {
+        "step": 5,
+        "action": {
+          "tool": "get_availability",
+          "arguments": {
+            "room_id": 4,
+            "date": "2026-12-02"
+          }
+        },
+        "status": "decision_ready",
+        "audit": [
+          {
+            "step": 5,
+            "decision": "model_decision"
+          }
+        ]
+      }
+    },
+    {
+      "node": "validate",
+      "changes": {
+        "status": "validated",
+        "audit": [
+          {
+            "decision": "action_validated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "tool",
+      "changes": {
+        "result": {
+          "status": "ok",
+          "data": {
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        },
+        "status": "tool_completed",
+        "audit": [
+          {
+            "step": 5,
+            "decision": "tool_result",
+            "tool": "get_availability",
+            "status": "ok",
+            "error_type": null
+          }
+        ]
+      }
+    },
+    {
+      "node": "observation",
+      "changes": {
+        "approved_write_finished": false,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_854f8612b3654db8",
+                "type": "function",
+                "function": {
+                  "name": "get_availability",
+                  "arguments": "{\"room_id\": 4, \"date\": \"2026-12-02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_854f8612b3654db8",
+            "content": "{\"status\": \"ok\", \"data\": {\"room_id\": 4, \"date\": \"2026-12-02\", \"free_windows\": [{\"start\": \"08:00\", \"end\": \"10:00\"}, {\"start\": \"12:00\", \"end\": \"22:00\"}]}}"
+          }
+        ],
+        "status": "observation_ready",
+        "audit": [
+          {
+            "step": 5,
+            "decision": "observation_recorded",
+            "tool": "get_availability"
+          }
+        ]
+      }
+    },
+    {
+      "node": "memory",
+      "changes": {
+        "memory": [
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        ],
+        "status": "memory_updated",
+        "audit": [
+          {
+            "step": 5,
+            "decision": "memory_updated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "changes": {
+        "step": 6,
+        "action": {
+          "tool": "get_availability",
+          "arguments": {
+            "room_id": 4,
+            "date": "2026-12-02"
+          }
+        },
+        "status": "decision_ready",
+        "audit": [
+          {
+            "step": 6,
+            "decision": "model_decision"
+          }
+        ]
+      }
+    },
+    {
+      "node": "validate",
+      "changes": {
+        "status": "validated",
+        "audit": [
+          {
+            "decision": "action_validated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "tool",
+      "changes": {
+        "result": {
+          "status": "ok",
+          "data": {
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        },
+        "status": "tool_completed",
+        "audit": [
+          {
+            "step": 6,
+            "decision": "tool_result",
+            "tool": "get_availability",
+            "status": "ok",
+            "error_type": null
+          }
+        ]
+      }
+    },
+    {
+      "node": "observation",
+      "changes": {
+        "approved_write_finished": false,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_1bc0e906760f4024",
+                "type": "function",
+                "function": {
+                  "name": "get_availability",
+                  "arguments": "{\"room_id\": 4, \"date\": \"2026-12-02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1bc0e906760f4024",
+            "content": "{\"status\": \"ok\", \"data\": {\"room_id\": 4, \"date\": \"2026-12-02\", \"free_windows\": [{\"start\": \"08:00\", \"end\": \"10:00\"}, {\"start\": \"12:00\", \"end\": \"22:00\"}]}}"
+          }
+        ],
+        "status": "observation_ready",
+        "audit": [
+          {
+            "step": 6,
+            "decision": "observation_recorded",
+            "tool": "get_availability"
+          }
+        ]
+      }
+    },
+    {
+      "node": "memory",
+      "changes": {
+        "memory": [
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        ],
+        "status": "memory_updated",
+        "audit": [
+          {
+            "step": 6,
+            "decision": "memory_updated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "step_limit",
+      "changes": {
+        "status": "step_limit",
+        "result": {
+          "status": "error",
+          "error": {
+            "type": "step_limit",
+            "message": "Agent reached its step limit",
+            "retryable": false
+          }
+        },
+        "audit": [
+          {
+            "decision": "step_limit",
+            "max_steps": 6
+          }
+        ]
+      }
+    }
+  ],
+  "graph_audit": [
+    {
+      "decision": "initialized"
+    },
+    {
+      "step": 1,
+      "decision": "model_decision"
+    },
+    {
+      "decision": "action_validated"
+    },
+    {
+      "step": 1,
+      "decision": "tool_result",
+      "tool": "get_availability",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "step": 1,
+      "decision": "observation_recorded",
+      "tool": "get_availability"
+    },
+    {
+      "step": 1,
+      "decision": "memory_updated"
+    },
+    {
+      "step": 2,
+      "decision": "model_decision"
+    },
+    {
+      "decision": "action_validated"
+    },
+    {
+      "step": 2,
+      "decision": "tool_result",
+      "tool": "get_availability",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "step": 2,
+      "decision": "observation_recorded",
+      "tool": "get_availability"
+    },
+    {
+      "step": 2,
+      "decision": "memory_updated"
+    },
+    {
+      "step": 3,
+      "decision": "model_decision"
+    },
+    {
+      "decision": "action_validated"
+    },
+    {
+      "step": 3,
+      "decision": "tool_result",
+      "tool": "get_availability",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "step": 3,
+      "decision": "observation_recorded",
+      "tool": "get_availability"
+    },
+    {
+      "step": 3,
+      "decision": "memory_updated"
+    },
+    {
+      "step": 4,
+      "decision": "model_decision"
+    },
+    {
+      "decision": "action_validated"
+    },
+    {
+      "step": 4,
+      "decision": "tool_result",
+      "tool": "get_availability",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "step": 4,
+      "decision": "observation_recorded",
+      "tool": "get_availability"
+    },
+    {
+      "step": 4,
+      "decision": "memory_updated"
+    },
+    {
+      "step": 5,
+      "decision": "model_decision"
+    },
+    {
+      "decision": "action_validated"
+    },
+    {
+      "step": 5,
+      "decision": "tool_result",
+      "tool": "get_availability",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "step": 5,
+      "decision": "observation_recorded",
+      "tool": "get_availability"
+    },
+    {
+      "step": 5,
+      "decision": "memory_updated"
+    },
+    {
+      "step": 6,
+      "decision": "model_decision"
+    },
+    {
+      "decision": "action_validated"
+    },
+    {
+      "step": 6,
+      "decision": "tool_result",
+      "tool": "get_availability",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "step": 6,
+      "decision": "observation_recorded",
+      "tool": "get_availability"
+    },
+    {
+      "step": 6,
+      "decision": "memory_updated"
+    },
+    {
+      "decision": "step_limit",
+      "max_steps": 6
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_availability",
+      "decision": "executed",
+      "attempts": 1,
+      "status": "ok",
+      "latency_ms": 0.42
+    },
+    {
+      "tool": "get_availability",
+      "decision": "executed",
+      "attempts": 1,
+      "status": "ok",
+      "latency_ms": 0.44
+    },
+    {
+      "tool": "get_availability",
+      "decision": "executed",
+      "attempts": 1,
+      "status": "ok",
+      "latency_ms": 0.33
+    },
+    {
+      "tool": "get_availability",
+      "decision": "executed",
+      "attempts": 1,
+      "status": "ok",
+      "latency_ms": 0.41
+    },
+    {
+      "tool": "get_availability",
+      "decision": "executed",
+      "attempts": 1,
+      "status": "ok",
+      "latency_ms": 0.35
+    },
+    {
+      "tool": "get_availability",
+      "decision": "executed",
+      "attempts": 1,
+      "status": "ok",
+      "latency_ms": 0.38
+    }
+  ],
+  "memory": [
+    {
+      "tool": "get_availability",
+      "status": "ok",
+      "room_id": 4,
+      "date": "2026-12-02",
+      "free_windows": [
+        {
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "start": "12:00",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "tool": "get_availability",
+      "status": "ok",
+      "room_id": 4,
+      "date": "2026-12-02",
+      "free_windows": [
+        {
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "start": "12:00",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "tool": "get_availability",
+      "status": "ok",
+      "room_id": 4,
+      "date": "2026-12-02",
+      "free_windows": [
+        {
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "start": "12:00",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "tool": "get_availability",
+      "status": "ok",
+      "room_id": 4,
+      "date": "2026-12-02",
+      "free_windows": [
+        {
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "start": "12:00",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "tool": "get_availability",
+      "status": "ok",
+      "room_id": 4,
+      "date": "2026-12-02",
+      "free_windows": [
+        {
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "start": "12:00",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "tool": "get_availability",
+      "status": "ok",
+      "room_id": 4,
+      "date": "2026-12-02",
+      "free_windows": [
+        {
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "start": "12:00",
+          "end": "22:00"
+        }
+      ]
+    }
+  ]
+}

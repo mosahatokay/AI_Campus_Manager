@@ -46,6 +46,37 @@ class CampusGraphAgent:
             "arguments": action["arguments"]
         })
 
+    def clarification(self, session_id):
+        snapshot = self.graph.get_state(
+            self.config(session_id)
+        )
+
+        if "clarification" not in snapshot.next:
+            return None
+
+        return snapshot.values.get(
+            "clarification_question"
+        )
+
+    def response(self, session_id, state):
+        proposal = self.pending(session_id)
+
+        if proposal is not None:
+            return {
+                "status": "awaiting_confirmation",
+                "proposal": proposal
+            }
+
+        question = self.clarification(session_id)
+
+        if question is not None:
+            return {
+                "status": "awaiting_clarification",
+                "question": question
+            }
+
+        return state["result"]
+
     def chat(self, session_id, user_text):
         config = self.config(session_id)
         proposal = self.pending(session_id)
@@ -58,6 +89,14 @@ class CampusGraphAgent:
 
         if not isinstance(user_text, str) or not user_text.strip():
             return err("invalid_input", "Empty message")
+
+        if self.clarification(session_id) is not None:
+            state = self.graph.invoke(
+                Command(resume=user_text),
+                config=config
+            )
+
+            return self.response(session_id, state)
 
         message = {
             "role": "user",
@@ -74,15 +113,7 @@ class CampusGraphAgent:
             config=config
         )
 
-        proposal = self.pending(session_id)
-
-        if proposal is not None:
-            return {
-                "status": "awaiting_confirmation",
-                "proposal": proposal
-            }
-
-        return state["result"]
+        return self.response(session_id, state)
 
     def confirm(self, session_id, *, approved):
         if type(approved) is not bool:

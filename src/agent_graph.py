@@ -19,11 +19,13 @@ class AgentGraphState(TypedDict, total=False):
     result: dict[str, Any] | None
     status: str
     approved_write_finished: bool
+    clarification_question: str | None
 
 
 def initialize_node(state: AgentGraphState) -> dict:
     return {"approved_write_finished": False, 
         "step": 0,
+        "clarification_question": None,
         "max_steps": state.get("max_steps", 6),
         "action": None,
         "pending": None,
@@ -182,6 +184,56 @@ def final_node(state: AgentGraphState) -> dict:
     }
 
 
+
+def prepare_clarification_node(state):
+    question = state["action"]["ask_user"].strip()
+
+    message = {
+        "role": "assistant",
+        "content": question
+    }
+
+    return {
+        "clarification_question": question,
+        "status": "awaiting_clarification",
+        "messages": [message],
+        "compact_dialogue": [message],
+        "audit": [{
+            "step": state["step"],
+            "decision": "clarification_requested",
+            "question": question
+        }]
+    }
+
+
+def clarification_node(state):
+    from langgraph.types import interrupt
+
+    answer = interrupt({
+        "kind": "clarification",
+        "question": state["clarification_question"]
+    })
+
+    if not isinstance(answer, str) or not answer.strip():
+        raise ValueError("Clarification must be nonempty text")
+
+    message = {
+        "role": "user",
+        "content": answer.strip()
+    }
+
+    return {
+        "clarification_question": None,
+        "status": "clarification_received",
+        "messages": [message],
+        "compact_dialogue": [message],
+        "audit": [{
+            "step": state["step"],
+            "decision": "clarification_received"
+        }]
+    }
+
+
 def route_decision(state: AgentGraphState) -> str:
     from .agent import WRITE_TOOLS
 
@@ -192,6 +244,22 @@ def route_decision(state: AgentGraphState) -> str:
 
     if not isinstance(action, dict):
         return "error"
+
+    if "ask_user" in action:
+        question = action["ask_user"]
+
+        if (
+            not isinstance(question, str)
+            or not question.strip()
+            or "tool" in action
+            or "message" in action
+        ):
+            return "error"
+
+        if state["step"] >= state["max_steps"]:
+            return "step_limit"
+
+        return "clarify"
 
     if "tool" not in action:
         return "final"
@@ -410,6 +478,12 @@ def build_context(
     from copy import deepcopy
     from .agent import SYSTEM_PROMPT
 
+    SYSTEM_PROMPT = SYSTEM_PROMPT + (
+        '\nWhen required information is missing, '
+        'return {"ask_user": "your clarification question"} '
+        'instead of a final message.'
+    )
+
     if context_mode == "full":
         return [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -470,6 +544,16 @@ def build_graph(model, campus_tools, context_mode="full"):
 
     builder.add_node("observation", observation_node)
     builder.add_node("memory", memory_node)
+    builder.add_node(
+        "prepare_clarification",
+        prepare_clarification_node
+    )
+
+    builder.add_node(
+        "clarification",
+        clarification_node
+    )
+
     builder.add_node("final", final_node)
     builder.add_node("error", error_node)
     builder.add_node("rejected", rejected_node)
@@ -485,6 +569,8 @@ def build_graph(model, campus_tools, context_mode="full"):
             "tool": "validate",
             "approval": "validate",
             "final": "final",
+            "clarify": "prepare_clarification",
+            "step_limit": "step_limit",
             "error": "error"
         }
     )
@@ -521,6 +607,12 @@ def build_graph(model, campus_tools, context_mode="full"):
             "end": END
         }
     )
+
+    builder.add_edge(
+        "prepare_clarification", "clarification"
+    )
+
+    builder.add_edge("clarification", "decision")
 
     builder.add_edge("final", END)
     builder.add_edge("error", END)

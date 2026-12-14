@@ -108,3 +108,38 @@ The experiment achieved partial success.
 The exact cause of ValueError was not verified.
 
 All 148 local automated tests passed.
+
+
+## Milestone 2 - Final development update
+
+AI assistant: ChatGPT (OpenAI GPT-6.2).
+Date: 14.12.2026.
+
+Instructions:
+Implement the four required paths, clarification
+interrupt/resume, bounded execution and session isolation.
+
+Additional work:
+- Clarification nodes and interface.
+- Four new automated tests.
+- Graph state updates using stream.
+- Five execution trace files.
+- Progress report and updated graph diagram.
+
+Latest local result: 152 passed.
+Latest code has not yet been verified in Colab.
+The earlier 148-test result remains historical evidence.
+
+
+
+## API and cost limitation
+
+No paid API key was purchased or configured.
+All required tests use ScriptedModel and MockBackend
+without API costs.
+
+The optional real-model experiment uses free Qwen
+weights through Hugging Face.
+
+Paid API integration and Colab Secrets integration
+are not implemented in this submission.

@@ -1,0 +1,217 @@
+{
+  "session_A_paused": {
+    "status": "awaiting_clarification",
+    "question": "What date do you need?"
+  },
+  "session_A_next_nodes": [
+    "clarification"
+  ],
+  "session_B_result": {
+    "status": "ok",
+    "answer": "Session B answer"
+  },
+  "session_A_unchanged": true,
+  "session_A_resumed": {
+    "status": "ok",
+    "answer": "Room 4 availability checked"
+  },
+  "session_A_state": {
+    "session_id": "session_A",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Check availability of room 4"
+      },
+      {
+        "role": "assistant",
+        "content": "What date do you need?"
+      },
+      {
+        "role": "user",
+        "content": "2026-12-02"
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_2f348f6d938b423f",
+            "type": "function",
+            "function": {
+              "name": "get_availability",
+              "arguments": "{\"room_id\": 4, \"date\": \"2026-12-02\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_2f348f6d938b423f",
+        "content": "{\"status\": \"ok\", \"data\": {\"room_id\": 4, \"date\": \"2026-12-02\", \"free_windows\": [{\"start\": \"08:00\", \"end\": \"10:00\"}, {\"start\": \"12:00\", \"end\": \"22:00\"}]}}"
+      },
+      {
+        "role": "assistant",
+        "content": "Room 4 availability checked"
+      }
+    ],
+    "compact_dialogue": [
+      {
+        "role": "user",
+        "content": "Check availability of room 4"
+      },
+      {
+        "role": "assistant",
+        "content": "What date do you need?"
+      },
+      {
+        "role": "user",
+        "content": "2026-12-02"
+      },
+      {
+        "role": "assistant",
+        "content": "Room 4 availability checked"
+      }
+    ],
+    "memory": [
+      {
+        "tool": "get_availability",
+        "status": "ok",
+        "room_id": 4,
+        "date": "2026-12-02",
+        "free_windows": [
+          {
+            "start": "08:00",
+            "end": "10:00"
+          },
+          {
+            "start": "12:00",
+            "end": "22:00"
+          }
+        ]
+      }
+    ],
+    "audit": [
+      {
+        "decision": "initialized"
+      },
+      {
+        "step": 1,
+        "decision": "model_decision"
+      },
+      {
+        "step": 1,
+        "decision": "clarification_requested",
+        "question": "What date do you need?"
+      },
+      {
+        "step": 1,
+        "decision": "clarification_received"
+      },
+      {
+        "step": 2,
+        "decision": "model_decision"
+      },
+      {
+        "decision": "action_validated"
+      },
+      {
+        "step": 2,
+        "decision": "tool_result",
+        "tool": "get_availability",
+        "status": "ok",
+        "error_type": null
+      },
+      {
+        "step": 2,
+        "decision": "observation_recorded",
+        "tool": "get_availability"
+      },
+      {
+        "step": 2,
+        "decision": "memory_updated"
+      },
+      {
+        "step": 3,
+        "decision": "model_decision"
+      },
+      {
+        "step": 3,
+        "decision": "answer"
+      }
+    ],
+    "step": 3,
+    "max_steps": 6,
+    "action": {
+      "message": "Room 4 availability checked"
+    },
+    "pending": null,
+    "approved": null,
+    "result": {
+      "status": "ok",
+      "answer": "Room 4 availability checked"
+    },
+    "status": "completed",
+    "approved_write_finished": false,
+    "clarification_question": null
+  },
+  "session_B_state": {
+    "session_id": "session_B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Independent session B"
+      },
+      {
+        "role": "assistant",
+        "content": "Session B answer"
+      }
+    ],
+    "compact_dialogue": [
+      {
+        "role": "user",
+        "content": "Independent session B"
+      },
+      {
+        "role": "assistant",
+        "content": "Session B answer"
+      }
+    ],
+    "audit": [
+      {
+        "decision": "initialized"
+      },
+      {
+        "step": 1,
+        "decision": "model_decision"
+      },
+      {
+        "step": 1,
+        "decision": "answer"
+      }
+    ],
+    "step": 1,
+    "max_steps": 6,
+    "action": {
+      "message": "Session B answer"
+    },
+    "pending": null,
+    "approved": null,
+    "result": {
+      "status": "ok",
+      "answer": "Session B answer"
+    },
+    "status": "completed",
+    "approved_write_finished": false,
+    "clarification_question": null
+  },
+  "session_isolation_verified": true,
+  "tool_trace": [
+    {
+      "tool": "get_availability",
+      "decision": "executed",
+      "attempts": 1,
+      "status": "ok",
+      "latency_ms": 0.4
+    }
+  ]
+}

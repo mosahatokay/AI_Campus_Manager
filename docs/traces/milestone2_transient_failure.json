@@ -1,12 +1,208 @@
 {
   "scenario": "transient_failure",
+  "thread_id": "transient_failure",
   "user_request": "Check room 4 on 2026-12-02",
+  "checkpoint": null,
   "result": {
     "status": "ok",
     "answer": "Availability checked"
   },
   "steps": 2,
+  "max_steps": 6,
   "status": "completed",
+  "graph_updates": [
+    {
+      "node": "initialize",
+      "changes": {
+        "approved_write_finished": false,
+        "step": 0,
+        "clarification_question": null,
+        "max_steps": 6,
+        "action": null,
+        "pending": null,
+        "approved": null,
+        "result": null,
+        "status": "running",
+        "audit": [
+          {
+            "decision": "initialized"
+          }
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "changes": {
+        "step": 1,
+        "action": {
+          "tool": "get_availability",
+          "arguments": {
+            "room_id": 4,
+            "date": "2026-12-02"
+          }
+        },
+        "status": "decision_ready",
+        "audit": [
+          {
+            "step": 1,
+            "decision": "model_decision"
+          }
+        ]
+      }
+    },
+    {
+      "node": "validate",
+      "changes": {
+        "status": "validated",
+        "audit": [
+          {
+            "decision": "action_validated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "tool",
+      "changes": {
+        "result": {
+          "status": "ok",
+          "data": {
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        },
+        "status": "tool_completed",
+        "audit": [
+          {
+            "step": 1,
+            "decision": "tool_result",
+            "tool": "get_availability",
+            "status": "ok",
+            "error_type": null
+          }
+        ]
+      }
+    },
+    {
+      "node": "observation",
+      "changes": {
+        "approved_write_finished": false,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_9764a995821c450f",
+                "type": "function",
+                "function": {
+                  "name": "get_availability",
+                  "arguments": "{\"room_id\": 4, \"date\": \"2026-12-02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_9764a995821c450f",
+            "content": "{\"status\": \"ok\", \"data\": {\"room_id\": 4, \"date\": \"2026-12-02\", \"free_windows\": [{\"start\": \"08:00\", \"end\": \"10:00\"}, {\"start\": \"12:00\", \"end\": \"22:00\"}]}}"
+          }
+        ],
+        "status": "observation_ready",
+        "audit": [
+          {
+            "step": 1,
+            "decision": "observation_recorded",
+            "tool": "get_availability"
+          }
+        ]
+      }
+    },
+    {
+      "node": "memory",
+      "changes": {
+        "memory": [
+          {
+            "tool": "get_availability",
+            "status": "ok",
+            "room_id": 4,
+            "date": "2026-12-02",
+            "free_windows": [
+              {
+                "start": "08:00",
+                "end": "10:00"
+              },
+              {
+                "start": "12:00",
+                "end": "22:00"
+              }
+            ]
+          }
+        ],
+        "status": "memory_updated",
+        "audit": [
+          {
+            "step": 1,
+            "decision": "memory_updated"
+          }
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "changes": {
+        "step": 2,
+        "action": {
+          "message": "Availability checked"
+        },
+        "status": "decision_ready",
+        "audit": [
+          {
+            "step": 2,
+            "decision": "model_decision"
+          }
+        ]
+      }
+    },
+    {
+      "node": "final",
+      "changes": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "Availability checked"
+          }
+        ],
+        "compact_dialogue": [
+          {
+            "role": "assistant",
+            "content": "Availability checked"
+          }
+        ],
+        "status": "completed",
+        "result": {
+          "status": "ok",
+          "answer": "Availability checked"
+        },
+        "audit": [
+          {
+            "step": 2,
+            "decision": "answer"
+          }
+        ]
+      }
+    }
+  ],
   "graph_audit": [
     {
       "decision": "initialized"
@@ -49,7 +245,7 @@
       "decision": "executed",
       "attempts": 2,
       "status": "ok",
-      "latency_ms": 1.32
+      "latency_ms": 0.66
     }
   ],
   "memory": [

@@ -7,6 +7,7 @@
 - StateGraph with nodes and conditional edges.
 - TypedDict state and reducers.
 - Human approval using interrupt and Command.
+- Missing information interrupt and resume.
 - In-memory checkpointing and session isolation.
 - Validation error recovery.
 - Six-step default execution limit.
@@ -14,8 +15,8 @@
 ## Test results
 
 - Milestone 1: 135 passed.
-- Milestone 2: 13 passed.
-- Total: 148 passed.
+- Milestone 2: 17 passed.
+- Total: 152 passed.
 - Failures: 0.
 
 ## Run locally
@@ -28,6 +29,10 @@
 ## Documentation
 
 - [Milestone 2 Report](docs/milestone2.md)
+- [Progress Report](docs/progress_report.md)
+- [AI Usage](docs/ai_usage.md)
+- [Step Limit Trace](docs/traces/milestone2_step_limit.json)
+- [Checkpoint Isolation](docs/traces/milestone2_checkpoint_isolation.json)
 - [LangGraph Diagram](docs/agent_graph.mmd)
 - [Success Trace](docs/traces/milestone2_success.json)
 - [Missing Information Trace](docs/traces/milestone2_missing_information.json)
@@ -137,3 +142,16 @@ The experiment achieved partial success.
 The exact cause of ValueError was not verified.
 
 All 148 local automated tests passed.
+
+
+## API and cost limitation
+
+No paid API key was purchased or configured.
+All required tests use ScriptedModel and MockBackend
+without API costs.
+
+The optional real-model experiment uses free Qwen
+weights through Hugging Face.
+
+Paid API integration and Colab Secrets integration
+are not implemented in this submission.

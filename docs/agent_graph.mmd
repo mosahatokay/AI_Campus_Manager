@@ -13,6 +13,8 @@ graph TD;
 	approved_write(approved_write)
 	observation(observation)
 	memory(memory)
+	prepare_clarification(prepare_clarification)
+	clarification(clarification)
 	final(final)
 	error(error)
 	rejected(rejected)
@@ -22,14 +24,18 @@ graph TD;
 	approval -.-> approved_write;
 	approval -.-> rejected;
 	approved_write --> observation;
+	clarification --> decision;
 	decision -.-> error;
 	decision -.-> final;
+	decision -. &nbsp;clarify&nbsp; .-> prepare_clarification;
+	decision -.-> step_limit;
 	decision -. &nbsp;approval&nbsp; .-> validate;
 	initialize --> decision;
 	memory -. &nbsp;end&nbsp; .-> __end__;
 	memory -.-> decision;
 	memory -.-> step_limit;
 	observation --> memory;
+	prepare_clarification --> clarification;
 	tool --> observation;
 	validate -.-> approval;
 	validate -.-> error;
