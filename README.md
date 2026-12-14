@@ -1,3 +1,47 @@
+# CampusAI - Milestone 2 (LangGraph)
+
+## Implementation
+
+- StateGraph with nodes and conditional edges.
+- TypedDict state and reducers.
+- Human approval using interrupt and Command.
+- In-memory checkpointing and session isolation.
+- Validation error recovery.
+- Six-step default execution limit.
+
+## Test results
+
+- Milestone 1: 135 passed.
+- Milestone 2: 13 passed.
+- Total: 148 passed.
+- Failures: 0.
+
+## Run locally
+
+    python -m pip install -r requirements.txt
+    python -m pytest -q
+    python -m src.demo_graph_agent
+    python -m src.graph_trace_examples
+
+## Documentation
+
+- [Milestone 2 Report](docs/milestone2.md)
+- [LangGraph Diagram](docs/agent_graph.mmd)
+- [Success Trace](docs/traces/milestone2_success.json)
+- [Missing Information Trace](docs/traces/milestone2_missing_information.json)
+- [Transient Failure Trace](docs/traces/milestone2_transient_failure.json)
+
+## Limitations
+
+Tests use ScriptedModel and MockBackend.
+Live LLM and SQL Server integration with the new graph
+have not yet been verified.
+Checkpoint persistence is in-memory only.
+
+---
+
+# Milestone 1 - Original documentation
+
 # CampusAI — סוכן מזכירות לניהול חדרים ומבחנים
 
 **קורס:** סוכני AI · **אבן דרך א׳** · **מגישים:** מוסא חאתוקי ונוריאן זועבי

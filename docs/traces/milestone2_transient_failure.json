@@ -1,0 +1,73 @@
+{
+  "scenario": "transient_failure",
+  "user_request": "Check room 4 on 2026-12-02",
+  "result": {
+    "status": "ok",
+    "answer": "Availability checked"
+  },
+  "steps": 2,
+  "status": "completed",
+  "graph_audit": [
+    {
+      "decision": "initialized"
+    },
+    {
+      "step": 1,
+      "decision": "model_decision"
+    },
+    {
+      "decision": "action_validated"
+    },
+    {
+      "step": 1,
+      "decision": "tool_result",
+      "tool": "get_availability",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "step": 1,
+      "decision": "observation_recorded",
+      "tool": "get_availability"
+    },
+    {
+      "step": 1,
+      "decision": "memory_updated"
+    },
+    {
+      "step": 2,
+      "decision": "model_decision"
+    },
+    {
+      "step": 2,
+      "decision": "answer"
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_availability",
+      "decision": "executed",
+      "attempts": 2,
+      "status": "ok",
+      "latency_ms": 1.32
+    }
+  ],
+  "memory": [
+    {
+      "tool": "get_availability",
+      "status": "ok",
+      "room_id": 4,
+      "date": "2026-12-02",
+      "free_windows": [
+        {
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "start": "12:00",
+          "end": "22:00"
+        }
+      ]
+    }
+  ]
+}

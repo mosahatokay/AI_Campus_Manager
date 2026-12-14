@@ -1,0 +1,135 @@
+{
+  "scenario": "success",
+  "user_request": "Find a room for 35 students on 2026-12-02 with 20 computers and a projector",
+  "result": {
+    "status": "ok",
+    "answer": "Suitable rooms found"
+  },
+  "steps": 2,
+  "status": "completed",
+  "graph_audit": [
+    {
+      "decision": "initialized"
+    },
+    {
+      "step": 1,
+      "decision": "model_decision"
+    },
+    {
+      "decision": "action_validated"
+    },
+    {
+      "step": 1,
+      "decision": "tool_result",
+      "tool": "find_rooms",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "step": 1,
+      "decision": "observation_recorded",
+      "tool": "find_rooms"
+    },
+    {
+      "step": 1,
+      "decision": "memory_updated"
+    },
+    {
+      "step": 2,
+      "decision": "model_decision"
+    },
+    {
+      "step": 2,
+      "decision": "answer"
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "find_rooms",
+      "decision": "executed",
+      "attempts": 1,
+      "status": "ok",
+      "latency_ms": 1.5
+    }
+  ],
+  "memory": [
+    {
+      "tool": "find_rooms",
+      "status": "ok",
+      "rooms": [
+        {
+          "room_id": 4,
+          "capacity": 40,
+          "computers": 20,
+          "projector": true,
+          "available_slots": [
+            {
+              "start": "08:00",
+              "end": "10:00"
+            },
+            {
+              "start": "12:00",
+              "end": "22:00"
+            }
+          ]
+        },
+        {
+          "room_id": 12,
+          "capacity": 40,
+          "computers": 20,
+          "projector": true,
+          "available_slots": [
+            {
+              "start": "08:00",
+              "end": "14:00"
+            },
+            {
+              "start": "16:00",
+              "end": "22:00"
+            }
+          ]
+        },
+        {
+          "room_id": 20,
+          "capacity": 40,
+          "computers": 20,
+          "projector": true,
+          "available_slots": [
+            {
+              "start": "08:00",
+              "end": "16:00"
+            },
+            {
+              "start": "18:00",
+              "end": "22:00"
+            }
+          ]
+        },
+        {
+          "room_id": 28,
+          "capacity": 40,
+          "computers": 20,
+          "projector": true,
+          "available_slots": [
+            {
+              "start": "08:00",
+              "end": "22:00"
+            }
+          ]
+        },
+        {
+          "room_id": 36,
+          "capacity": 40,
+          "computers": 20,
+          "projector": true,
+          "available_slots": [
+            {
+              "start": "08:00",
+              "end": "22:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	initialize(initialize)
+	decision(decision)
+	validate(validate)
+	tool(tool)
+	approval(approval)
+	approved_write(approved_write)
+	observation(observation)
+	memory(memory)
+	final(final)
+	error(error)
+	rejected(rejected)
+	step_limit(step_limit)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> initialize;
+	approval -.-> approved_write;
+	approval -.-> rejected;
+	approved_write --> observation;
+	decision -.-> error;
+	decision -.-> final;
+	decision -. &nbsp;approval&nbsp; .-> validate;
+	initialize --> decision;
+	memory -. &nbsp;end&nbsp; .-> __end__;
+	memory -.-> decision;
+	memory -.-> step_limit;
+	observation --> memory;
+	tool --> observation;
+	validate -.-> approval;
+	validate -.-> error;
+	validate -.-> tool;
+	error --> __end__;
+	final --> __end__;
+	rejected --> __end__;
+	step_limit --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

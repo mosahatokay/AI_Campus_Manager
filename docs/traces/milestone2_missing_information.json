@@ -1,0 +1,25 @@
+{
+  "scenario": "missing_information",
+  "user_request": "Find a room",
+  "result": {
+    "status": "ok",
+    "answer": "What date do you need?"
+  },
+  "steps": 1,
+  "status": "completed",
+  "graph_audit": [
+    {
+      "decision": "initialized"
+    },
+    {
+      "step": 1,
+      "decision": "model_decision"
+    },
+    {
+      "step": 1,
+      "decision": "answer"
+    }
+  ],
+  "tool_trace": [],
+  "memory": []
+}
