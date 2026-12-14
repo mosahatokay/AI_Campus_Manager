@@ -1,6 +1,6 @@
 # CampusAI - Milestone 2 (LangGraph)
 
-[Open Milestone 2 in Google Colab](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/67bc75f/CampusAI_langgraph_demo.ipynb)
+[Open Milestone 2 in Google Colab](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/ab0d603d46c857ff82fd9dc481340d04ef7c155d/CampusAI_langgraph_demo.ipynb)
 
 ## Implementation
 
