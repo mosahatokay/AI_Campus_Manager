@@ -1,6 +1,6 @@
 # CampusAI - Milestone 2 (LangGraph)
 
-[Open Milestone 2 in Google Colab](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/ab0d603d46c857ff82fd9dc481340d04ef7c155d/CampusAI_langgraph_demo.ipynb)
+[Open Milestone 2 in Google Colab](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/milestone2/CampusAI_langgraph_demo.ipynb)
 
 ## Implementation
 
@@ -47,15 +47,15 @@ Checkpoint persistence is in-memory only.
 
 ---
 
-# Milestone 1 - Original documentation
+# Milestone 1 - Archived documentation
+
+Historical reference only. The current submission uses CampusAI_langgraph_demo.ipynb exclusively.
 
 # CampusAI — סוכן מזכירות לניהול חדרים ומבחנים
 
 **קורס:** סוכני AI · **אבן דרך א׳** · **מגישים:** מוסא חאתוקי ונוריאן זועבי
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/main/CampusAI_agent_demo.ipynb)
 
-**[פתיחת מחברת ההגשה ב־Google Colab](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/main/CampusAI_agent_demo.ipynb)**
 
 ## מה הפרויקט עושה?
 
@@ -63,14 +63,9 @@ Checkpoint persistence is in-memory only.
 
 בתצורת ההגשה, כל החדרים וההזמנות הם **נתונים סינתטיים** ב־`MockBackend`: חמישה בניינים × שלוש קומות × שמונה חדרים = 120 חדרים. אין תלות במודל API בתשלום, בחיבור SQL Server או ב־GPU.
 
-## הרצה ב־Google Colab — חובה בהגשה
+## Historical Colab instructions
 
-1. פתחו את [CampusAI_agent_demo.ipynb](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/main/CampusAI_agent_demo.ipynb).
-2. בחרו **Runtime → Run all** במחברת חדשה (CPU רגיל מספיק). תאי החובה מורידים את המאגר באמצעות `git clone` ומתקינים את `requirements.txt` עם גרסאות נעולות.
-3. בדקו שהפלט מציג את `pytest` (בהרצה המקומית וב־Colab נקי ביום 29.11.2026 אומתו **135 passed**), את דמו לולאת הסוכן, את השוואת ההקשר ואת שני קובצי העקבות. תעדו צילומי מסך של הרצות שבוצעו באמת.
-4. התא האופציונלי עם `RUN_FREE_MODEL = False` **כבוי כברירת מחדל**. אין צורך להפעילו בשביל אבן דרך א׳; `ScriptedModel` הוא מודל **מדומה**, לא LLM.
-
-**ההגשה כוללת קישור למאגר ואת מזהה ה־commit הסופי.** קוד ההרצה כבר נבדק ב־Colab נקי ב־29.11.2026; לאחר עדכון מסמכי התרומה נרשום בהגשה את מזהה ה־commit העדכני.
+The original Milestone 1 instructions remain available in the [main branch](https://github.com/mosahatokay/AI_Campus_Manager/tree/main).
 
 ## הרצה מקומית
 
