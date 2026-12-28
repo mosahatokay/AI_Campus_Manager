@@ -61,7 +61,7 @@ Checkpointer ותקציב של שישה צעדי מודל.
 - הזיכרון אינו נשמר לאחר סגירת התהליך.
 - חיבור הגרף החדש ל-SQL טרם אומת.
 - אישורים מקבילים טרם נבדקו.
-- הגרסה המעודכנת דורשת אימות נוסף ב-Colab.
+- Live graph rendering requires internet access.
 
 ## משוב מאבן דרך א׳
 
@@ -97,3 +97,11 @@ weights through Hugging Face.
 
 Paid API integration and Colab Secrets integration
 are not implemented in this submission.
+
+
+## Verification update - 28.12.2026
+
+- Google Colab: 152 passed in 4.72s.
+- Visual LangGraph diagram verified and saved.
+- Execution trace summaries reduced to 2,180 characters.
+- Saved notebook outputs available as backup.

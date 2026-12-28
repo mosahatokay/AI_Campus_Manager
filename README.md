@@ -1,6 +1,6 @@
 # CampusAI - Milestone 2 (LangGraph)
 
-[Open Milestone 2 in Google Colab](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/1a4e527e919b2975a22a7198e5afbefc8b2b2459/CampusAI_langgraph_demo.ipynb)
+[Open Milestone 2 in Google Colab](https://colab.research.google.com/github/mosahatokay/AI_Campus_Manager/blob/2fa53f26370d55c994fa969c166e543e906dcf7c/CampusAI_langgraph_demo.ipynb)
 
 ## Implementation
 
@@ -23,9 +23,10 @@
 
 - One notebook retained in the milestone2 branch.
 - Local tests: 152 passed in 4.16s.
-- Google Colab tests: 152 passed in 4.67s.
+- Google Colab tests: 152 passed in 4.72s.
 - Human approval verified: reservations increased from 6 to 7.
-- Execution trace output reduced to 3,439 characters.
+- Execution trace output reduced to 2,180 characters.
+- Visual LangGraph diagram rendered and saved in the notebook.
 - Full JSON traces retained for reproducibility.
 - Actual Colab execution outputs saved in the notebook.
 - Optional real-model experiment was not rerun.

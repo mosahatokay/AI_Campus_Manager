@@ -127,7 +127,8 @@ Additional work:
 - Progress report and updated graph diagram.
 
 Latest local result: 152 passed.
-Latest code has not yet been verified in Colab.
+Colab verification completed on 28.12.2026: 152 passed in 4.72s.
+Visual LangGraph diagram rendered and saved.
 The earlier 148-test result remains historical evidence.
 
 
